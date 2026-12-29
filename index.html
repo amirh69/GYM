@@ -27,6 +27,18 @@ a{color:inherit}
 <script>
 // key: [نام, English, طریقه اجرا, مراقب باش]
 const E={
+ad:["دستگاه داخل ران","hip adductor machine","نشسته، بالشتک‌ها داخل زانو. پاها را به هم نزدیک کن، مکث کن و آرام باز کن.","دامنه را از کشش ملایم شروع کن."],
+ab:["دستگاه بیرون ران و باسن","hip abductor machine","نشسته، بالشتک‌ها بیرون زانو. پاها را از هم باز کن، مکث کن و آرام ببند.","وزنه را نکوبان."],
+pb:["پشت بازو سیم‌کش با میله","triceps pushdown","آرنج کنار پهلو، میله را تا صاف شدن دست پایین فشار بده.","تنه روی وزنه خم نشود."],
+oc:["پشت بازو طنابی بالای سر","overhead cable rope triceps extension","پشت به سیم‌کش، طناب را از پشت سر به جلو و بالا ببر تا دست صاف شود.","کمر قوس نگیرد."],
+kb:["کیک‌بک دمبل","dumbbell kickback","تنه خم و بازو موازی زمین، فقط ساعد را به عقب صاف کن.","وزنه سبک؛ تاب نده."],
+cp:["شنا دست‌جمع","close grip push up","دست‌ها زیر سینه و نزدیک هم، آرنج کنار بدن، پایین برو و بالا بیا.","اگر سخت است، زانو را زمین بگذار."],
+rv:["پشت بازو سیم‌کش دست برعکس","reverse grip triceps pushdown","کف دست رو به بالا، آرنج ثابت، دسته را پایین بکش.","مچ صاف."],
+cb:["جلو بازو سیم‌کش","cable curl","رو به سیم‌کش پایین، آرنج کنار بدن، دسته را بالا بیاور.","عقب تکیه نده."],
+al:["جلو بازو دمبل تناوبی","alternate dumbbell curl","دست‌ها یکی‌درمیان؛ هنگام بالا آمدن کف دست را رو به بالا بچرخان.","تنه ثابت."],
+rc:["جلو بازو هالتر دست برعکس","reverse barbell curl","کف دست رو به پایین، آرنج کنار بدن، بالا و پایین.","وزنه سبک."],
+ch:["چکشی سیم‌کش طنابی","cable rope hammer curl","طناب با کف دست رو به هم، بالا بیاور.","آرنج ثابت."],
+sc:["جلو بازو عنکبوتی","spider curl","سینه روی میز شیب‌دار، دست آویزان، دمبل‌ها را بالا بیاور.","بازو تکان نخورد."],
 sk:["پشت بازو خوابیده هالتر","lying triceps press","خوابیده، فقط از آرنج خم شو و میله را تا نزدیک پیشانی پایین ببر، بعد صاف کن.","سبک بزن؛ آرنج‌ها باز نشوند."],
 cc:["جلو بازو تمرکزی","concentration curl","نشسته، آرنج تکیه به داخل ران، دمبل را بالا بیاور و آرام پایین ببر.","تنه کمک نکند."],
 hl:["زانو جمع آویزان","hanging leg raise","از میله آویزان شو و زانوها را به سمت شکم بالا بیاور.","تاب نخور."],
@@ -39,7 +51,7 @@ dl:["ددلیفت","barbell deadlift","پا به عرض لگن، هالتر رو
 gm:["گود مورنینگ","barbell good morning","هالتر سبک روی بالای پشت، زانو کمی خم. باسن را عقب ببر تا جایی که کمر صاف می‌ماند و برگرد.","اول با میله خالی؛ کمر گرد نشود."],
 bd:["بنچ دیپ","bench dip","دست‌ها لبه نیمکت پشت بدن، باسن نزدیک نیمکت. آرنج را تا حدود ۹۰ درجه خم کن و بالا بیا.","پایین‌تر نرو؛ اگر جلوی شانه درد گرفت قطع کن."],
 sq:["اسکوات اسمیت","smith machine squat","میله روی بالای پشت، پاها کمی جلوتر از میله. قفل را باز کن، تا ران تقریباً موازی پایین برو و بلند شو.","ضامن ایمنی را تنظیم کن؛ زانو هم‌جهت پنجه."],
-lp:["پرس پا","leg press","پا به عرض شانه روی صفحه. تا حدود زاویه ۹۰ درجه زانو پایین بیاور و فشار بده.","زانو را کامل قفل نکن و باسن از صندلی جدا نشود."],
+lp:["پرس پا خوابیده (دستگاه جدید)","lying plate loaded leg press","به پشت بخواب، سر و لگن روی بالشتک، پاها به عرض شانه وسط صفحه، دسته‌ها را بگیر. فشار بده تا زانو تقریباً صاف شود، بعد آرام تا حدود ۹۰ درجه خم کن.","زانو را قفل نکن و لگن از بالشتک بلند نشود. اول قفل ایمنی را از مربی یاد بگیر."],
 le:["جلو پا دستگاه","leg extension","محور دستگاه کنار زانو. پا را تا صاف شدن بالا ببر و آرام برگردان.","پرتاب نکن."],
 lcl:["پشت پا خوابیده","lying leg curl","بالشتک بالای پاشنه. پاشنه را به سمت باسن بکش و آرام برگردان.","لگن از میز بلند نشود."],
 lcs:["پشت پا نشسته","seated leg curl","بالشتک ران را محکم کن و ساق را زیر صندلی بکش.","برگشت را کنترل کن."],
@@ -88,7 +100,7 @@ wc:["ساعد هالتر","barbell wrist curl","ساعد روی نیمکت، ف�
 cn:["کرانچ","crunch","زانو خم، شانه‌ها را با شکم از زمین بلند کن.","گردن را با دست نکش."],
 pl:["پلانک","plank","روی ساعد و پنجه، بدن یک خط و شکم و باسن سفت.","نفس را حبس نکن."]};
 const A=[["پشت بازو","cgb3 bd oh tr sk"],["جلو بازو","bc3 ic pr hm cc"]],core=k=>["شکم و کور",k];
-const LA=[["پا","sq3 lp le lcs cs"],["پشت","lat3 row db po gm"]],LB=[["پا","le dl3 lg ht lcs cse"],["پشت","pu3 ir cg sh"]];
+const LA=[["پا","sq3 lp le lcs cs"],["پشت","lat3 row db po gm"]],LB=[["پا","dl3 lg ht ad ab cse"],["پشت","pu3 ir cg sh"]];
 const SA=[["سینه","bp3 idb mp pd cr"],["سرشانه","ohp3 lr fr rr face"]],SB=[["سینه","ib3 fp fl cl ps"],["سرشانه","ss3 ar clr rm face"]];
 const D=[
 ["روز ۱","#c0392b","پا و پشت (الف)",[...LA,core("pl3")]],
@@ -96,23 +108,23 @@ const D=[
 ["روز ۳","#b7860b","دست",[...A,core("hl3")]],
 ["روز ۴","#1e8449","پا و پشت (ب)",[...LB,core("dg3")]],
 ["روز ۵","#7d3c98","سینه و سرشانه (ب)",[...SB,core("rt3")]],
-["روز ۶","#a04000","دست",[...A,core("sp3")]]];
-const R={sk:"۸ تا ۱۲",cc:"۱۰ تا ۱۵",hl:"۸ تا ۱۵",dg:"۸ تا ۱۰ هر طرف",rt:"۱۵ تا ۲۰",sp:"۲۰ تا ۴۰ ثانیه",ir:"۸ تا ۱۲",ss:"۸ تا ۱۲",dl:"۵ تا ۸",gm:"۸ تا ۱۲",bd:"۸ تا ۱۵",sq:"۶ تا ۱۰",lat:"۸ تا ۱۲",bp:"۶ تا ۱۰",ohp:"۸ تا ۱۲",cgb:"۸ تا ۱۰",bc:"۸ تا ۱۲",rdl:"۸ تا ۱۰",pu:"۶ تا ۱۰",ib:"۸ تا ۱۰",sm:"۸ تا ۱۲",lp:"۱۰ تا ۱۲",row:"۸ تا ۱۲",db:"۸ تا ۱۲",idb:"۸ تا ۱۲",mp:"۱۰ تا ۱۲",hk:"۸ تا ۱۲",mr:"۸ تا ۱۲",fp:"۸ تا ۱۲",lg:"۱۰ برای هر پا",pl:"۳۰ تا ۴۵ ثانیه",cn:"۱۵ تا ۲۰",wc:"۱۲ تا ۲۰",cse:"۱۵ تا ۲۰",ps:"نزدیک حد توان",lcl:"۱۰ تا ۱۵",lcs:"۱۰ تا ۱۵",pd:"۱۰ تا ۱۵",fl:"۱۰ تا ۱۵",tr:"۱۰ تا ۱۵",hm:"۱۰ تا ۱۵",ic:"۱۰ تا ۱۲",pr:"۱۰ تا ۱۲",oh:"۱۰ تا ۱۲",cg:"۱۰ تا ۱۲",ht:"۱۰ تا ۱۲",ar:"۱۰ تا ۱۲"};
+["روز ۶","#a04000","دست",[["پشت بازو","pb3 oc kb cp rv"],["جلو بازو","cb3 al rc ch sc"],core("sp3")]]];
+const R={pb:"۸ تا ۱۲",cb:"۸ تا ۱۲",cp:"نزدیک حد توان",sk:"۸ تا ۱۲",cc:"۱۰ تا ۱۵",hl:"۸ تا ۱۵",dg:"۸ تا ۱۰ هر طرف",rt:"۱۵ تا ۲۰",sp:"۲۰ تا ۴۰ ثانیه",ir:"۸ تا ۱۲",ss:"۸ تا ۱۲",dl:"۵ تا ۸",gm:"۸ تا ۱۲",bd:"۸ تا ۱۵",sq:"۶ تا ۱۰",lat:"۸ تا ۱۲",bp:"۶ تا ۱۰",ohp:"۸ تا ۱۲",cgb:"۸ تا ۱۰",bc:"۸ تا ۱۲",rdl:"۸ تا ۱۰",pu:"۶ تا ۱۰",ib:"۸ تا ۱۰",sm:"۸ تا ۱۲",lp:"۱۰ تا ۱۲",row:"۸ تا ۱۲",db:"۸ تا ۱۲",idb:"۸ تا ۱۲",mp:"۱۰ تا ۱۲",hk:"۸ تا ۱۲",mr:"۸ تا ۱۲",fp:"۸ تا ۱۲",lg:"۱۰ برای هر پا",pl:"۳۰ تا ۴۵ ثانیه",cn:"۱۵ تا ۲۰",wc:"۱۲ تا ۲۰",cse:"۱۵ تا ۲۰",ps:"نزدیک حد توان",lcl:"۱۰ تا ۱۵",lcs:"۱۰ تا ۱۵",pd:"۱۰ تا ۱۵",fl:"۱۰ تا ۱۵",tr:"۱۰ تا ۱۵",hm:"۱۰ تا ۱۵",ic:"۱۰ تا ۱۲",pr:"۱۰ تا ۱۲",oh:"۱۰ تا ۱۲",cg:"۱۰ تا ۱۲",ht:"۱۰ تا ۱۲",ar:"۱۰ تا ۱۲"};
 const nav=document.querySelector("nav"),out=document.getElementById("out");
 function show(i){const [,c,t,g]=D[i];document.documentElement.style.setProperty("--c",c);
 [...nav.children].forEach((b,j)=>b.setAttribute("aria-pressed",i==j));
 out.innerHTML=`<h2>${t}</h2>`+g.map(([n,l])=>`<h3>${n}</h3>`+l.split(" ").map(x=>{const k=x.replace("3",""),e=E[k],s=x.endsWith("3")?"۳":"۲";
-return `<details data-k="${k}"><summary>${e[0]}<small>${s} ست، ${R[k]||"۱۲ تا ۱۵"}${k=="pl"||k=="sp"||k=="dg"?"":k=="ps"||k=="lg"?"":" تکرار"}</small></summary><p>${e[2]}</p><p><b>مراقب باش:</b> ${e[3]}</p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[1]+" proper form")}">دیدن ویدیوی اجرا</a></details>`}).join("")).join("")}
+return `<details data-k="${k}"><summary>${e[0]}<small>${s} ست، ${R[k]||"۱۲ تا ۱۵"}${k=="pl"||k=="sp"||k=="dg"?"":k=="ps"||k=="cp"||k=="lg"?"":" تکرار"}</small></summary><p>${e[2]}</p><p><b>مراقب باش:</b> ${e[3]}</p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[1]+" proper form")}">دیدن ویدیوی اجرا</a></details>`}).join("")).join("")}
 D.forEach((d,i)=>{const b=document.createElement("button");b.textContent=d[0];b.onclick=()=>show(i);nav.append(b)});
 let last=0;try{last=+localStorage.getItem("day")||0}catch(_){}
 nav.addEventListener("click",e=>{try{localStorage.setItem("day",[...nav.children].indexOf(e.target))}catch(_){}});
 show(D[last]?last:0);
 
 const RAW="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/";
-const NAMES=Object.fromEntries("sq=Smith Machine Squat|lp=Leg Press|le=Leg Extensions|lcl=Lying Leg Curls|lcs=Seated Leg Curl|cs=Standing Calf Raises|cse=Seated Calf Raise|hk=Hack Squat|rdl=Romanian Deadlift|lg=Dumbbell Lunges|lat=Wide-Grip Lat Pulldown|row=Seated Cable Rows|db=One-Arm Dumbbell Row|po=Straight-Arm Pulldown|be=Hyperextensions (Back Extensions)|mr=Leverage Iso Row|cg=Close-Grip Front Lat Pulldown|sh=Dumbbell Shrug|bp=Barbell Bench Press - Medium Grip|idb=Incline Dumbbell Press|mp=Machine Bench Press|pd=Butterfly|cr=Cable Crossover|ib=Barbell Incline Bench Press - Medium Grip|fp=Dumbbell Bench Press|fl=Incline Dumbbell Flyes|cl=Low Cable Crossover|ps=Pushups|ohp=Dumbbell Shoulder Press|sm=Machine Shoulder (Military) Press|ar=Arnold Dumbbell Press|lr=Side Lateral Raise|clr=Standing Low-Pulley Deltoid Raise|fr=Front Dumbbell Raise|rr=Seated Bent-Over Rear Delt Raise|rm=Reverse Machine Flyes|face=Face Pull|cgb=Close-Grip Barbell Bench Press|tr=Triceps Pushdown - Rope Attachment|oh=Standing Dumbbell Triceps Extension|bc=Barbell Curl|ic=Incline Dumbbell Curl|pr=Preacher Curl|hm=Hammer Curls|wc=Palms-Up Barbell Wrist Curl Over A Bench|cn=Crunches|pl=Plank|sk=Lying Triceps Press|cc=Concentration Curls|hl=Hanging Leg Raise|dg=Dead Bug|rt=Russian Twist|sp=Side Bridge|ir=Dumbbell Incline Row|ss=Smith Machine Overhead Shoulder Press|dl=Barbell Deadlift|gm=Good Morning|bd=Bench Dips".split("|").map(x=>x.split("=")));
+const NAMES=Object.fromEntries("sq=Smith Machine Squat|le=Leg Extensions|lcl=Lying Leg Curls|lcs=Seated Leg Curl|cs=Standing Calf Raises|cse=Seated Calf Raise|hk=Hack Squat|rdl=Romanian Deadlift|lg=Dumbbell Lunges|lat=Wide-Grip Lat Pulldown|row=Seated Cable Rows|db=One-Arm Dumbbell Row|po=Straight-Arm Pulldown|be=Hyperextensions (Back Extensions)|mr=Leverage Iso Row|cg=Close-Grip Front Lat Pulldown|sh=Dumbbell Shrug|bp=Barbell Bench Press - Medium Grip|idb=Incline Dumbbell Press|mp=Machine Bench Press|pd=Butterfly|cr=Cable Crossover|ib=Barbell Incline Bench Press - Medium Grip|fp=Dumbbell Bench Press|fl=Incline Dumbbell Flyes|cl=Low Cable Crossover|ps=Pushups|ohp=Dumbbell Shoulder Press|sm=Machine Shoulder (Military) Press|ar=Arnold Dumbbell Press|lr=Side Lateral Raise|clr=Standing Low-Pulley Deltoid Raise|fr=Front Dumbbell Raise|rr=Seated Bent-Over Rear Delt Raise|rm=Reverse Machine Flyes|face=Face Pull|cgb=Close-Grip Barbell Bench Press|tr=Triceps Pushdown - Rope Attachment|oh=Standing Dumbbell Triceps Extension|bc=Barbell Curl|ic=Incline Dumbbell Curl|pr=Preacher Curl|hm=Hammer Curls|wc=Palms-Up Barbell Wrist Curl Over A Bench|cn=Crunches|pl=Plank|ad=Thigh Adductor|ab=Thigh Abductor|pb=Triceps Pushdown|oc=Cable Rope Overhead Triceps Extension|kb=Tricep Dumbbell Kickback|cp=Push-Ups - Close Triceps Position|rv=Reverse Grip Triceps Pushdown|cb=Standing Biceps Cable Curl|al=Dumbbell Alternate Bicep Curl|rc=Reverse Barbell Curl|ch=Cable Hammer Curls - Rope Attachment|sc=Spider Curl|sk=Lying Triceps Press|cc=Concentration Curls|hl=Hanging Leg Raise|dg=Dead Bug|rt=Russian Twist|sp=Side Bridge|ir=Dumbbell Incline Row|ss=Smith Machine Overhead Shoulder Press|dl=Barbell Deadlift|gm=Good Morning|bd=Bench Dips".split("|").map(x=>x.split("=")));
 const st=document.getElementById("st"),save=document.getElementById("save");
 let IMG={};try{IMG=JSON.parse(localStorage.getItem("img"))||{}}catch(_){}
-if(IMG.sq&&!/smith/i.test(IMG.sq[0]))delete IMG.sq;delete IMG.ht;
+if(IMG.sq&&!/smith/i.test(IMG.sq[0]))delete IMG.sq;delete IMG.ht;delete IMG.lp;
 function pics(){out.querySelectorAll("details").forEach(d=>{const u=IMG[d.dataset.k];if(!u||d.querySelector(".fr"))return;
 d.querySelector("summary").insertAdjacentHTML("afterend",'<div class="fr">'+u.slice(0,2).map((s,i)=>`<figure><img src="${s}" crossorigin loading="lazy" alt=""><figcaption>مرحله ${i+1}</figcaption></figure>`).join("")+"</div>")})}
 new MutationObserver(pics).observe(out,{childList:true});pics();

@@ -150,4 +150,14 @@ box.onclick=e=>{e.preventDefault();if(done[id]){done[id]--;keep();paint()}};
 btn.onclick=e=>{e.preventDefault();done[id]=(done[id]||0)+1;keep();paint();rest()}})}
 new MutationObserver(sets).observe(out,{childList:true});sets();
 $("clr").onclick=()=>{done={};keep();show(day())};
+
+let fin={};try{fin=JSON.parse(localStorage.getItem("fin"))||{}}catch(_){}
+function marks(){[...nav.children].forEach((b,i)=>b.textContent=D[i][0]+(fin[i]?" ✅":""))}
+function endBtn(){if(out.querySelector("#fin"))return;const i=day();
+out.insertAdjacentHTML("beforeend",'<p><button type="button" id="fin"></button></p>');const b=out.querySelector("#fin");
+b.textContent=fin[i]?"✅ انجام شده (برای برداشتن تیک بزن)":"تمرین این روز تمام شد";
+b.onclick=()=>{if(fin[i])delete fin[i];else{fin[i]=new Date().toLocaleDateString("fa-IR");if(D.every((_,j)=>fin[j])){fin={};$("clk").textContent="چرخه کامل شد!"}}
+try{localStorage.setItem("fin",JSON.stringify(fin))}catch(_){}b.remove();marks();endBtn()}}
+new MutationObserver(endBtn).observe(out,{childList:true});marks();
+{const n=D.findIndex((_,i)=>!fin[i]);if(Object.keys(fin).length&&n>=0)show(n);else endBtn()}
 </script></body></html>

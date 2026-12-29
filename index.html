@@ -18,7 +18,7 @@ h2{border-bottom:6px solid var(--c);margin:1rem 0 .6rem}h3{margin:1rem 0 .3rem;c
 details{background:var(--card);border-inline-start:6px solid var(--c);margin:.4rem 0;padding:.5rem .8rem}
 summary{cursor:pointer;font-weight:700}summary small{font-weight:400;color:var(--mut);display:block}
 a{color:inherit}
-.fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}</style></head><body><main>
+.fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}</style></head><body><main>
 <h1>راهنمای حرکات</h1>
 <p>روز را انتخاب کن و روی هر حرکت بزن. قبل از حرکت اول گرم کن و اگر درد تیز داشتی، ادامه نده.</p>
 <p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span></p><nav></nav><div id="out"></div>
@@ -26,7 +26,12 @@ a{color:inherit}
 <script>
 // key: [نام, English, طریقه اجرا, مراقب باش]
 const E={
-sq:["اسکوات","barbell back squat","هالتر روی عضله بالای پشت، پاها به عرض شانه. باسن را عقب و پایین ببر تا ران تقریباً موازی زمین شود، با فشار کف پا بلند شو.","زانو هم‌جهت پنجه، کمر صاف."],
+ir:["زیربغل دمبل روی میز شیب‌دار","incline dumbbell row","سینه روی میز شیب‌دار، دمبل‌ها آویزان. آرنج‌ها را به عقب بکش و آرام برگرد.","سینه از میز جدا نشود."],
+ss:["پرس سرشانه اسمیت","smith machine shoulder press","روی نیمکت تکیه‌دار زیر میله بنشین، میله را تا حدود چانه پایین بیاور و بالا ببر.","ضامن ایمنی را تنظیم کن."],
+dl:["ددلیفت","barbell deadlift","پا به عرض لگن، هالتر روی وسط پا. کمر صاف و سینه بالا، زمین را با پا فشار بده و هالتر را چسبیده به پا بالا بیاور.","کمر گرد نشود؛ سبک شروع کن."],
+gm:["گود مورنینگ","barbell good morning","هالتر سبک روی بالای پشت، زانو کمی خم. باسن را عقب ببر تا جایی که کمر صاف می‌ماند و برگرد.","اول با میله خالی؛ کمر گرد نشود."],
+bd:["بنچ دیپ","bench dip","دست‌ها لبه نیمکت پشت بدن، باسن نزدیک نیمکت. آرنج را تا حدود ۹۰ درجه خم کن و بالا بیا.","پایین‌تر نرو؛ اگر جلوی شانه درد گرفت قطع کن."],
+sq:["اسکوات اسمیت","smith machine squat","میله روی بالای پشت، پاها کمی جلوتر از میله. قفل را باز کن، تا ران تقریباً موازی پایین برو و بلند شو.","ضامن ایمنی را تنظیم کن؛ زانو هم‌جهت پنجه."],
 lp:["پرس پا","leg press","پا به عرض شانه روی صفحه. تا حدود زاویه ۹۰ درجه زانو پایین بیاور و فشار بده.","زانو را کامل قفل نکن و باسن از صندلی جدا نشود."],
 le:["جلو پا دستگاه","leg extension","محور دستگاه کنار زانو. پا را تا صاف شدن بالا ببر و آرام برگردان.","پرتاب نکن."],
 lcl:["پشت پا خوابیده","lying leg curl","بالشتک بالای پاشنه. پاشنه را به سمت باسن بکش و آرام برگردان.","لگن از میز بلند نشود."],
@@ -36,7 +41,7 @@ cse:["ساق نشسته","seated calf raise","بالشتک روی ران، پا�
 hk:["هاگ پا","hack squat","پشت و شانه چسبیده به تکیه‌گاه، آرام بنشین و بلند شو.","پاشنه از صفحه جدا نشود."],
 rdl:["ددلیفت رومانیایی","romanian deadlift","با زانوی کمی خم، باسن را عقب ببر و هالتر را نزدیک پا تا زیر زانو پایین بیاور. باسن را جلو بده و صاف شو.","کمر گرد نشود."],
 lg:["لانج دمبل","dumbbell lunge","یک قدم بلند جلو برو، زانوی عقب را نزدیک زمین ببر و برگرد.","تنه صاف و زانوی جلو پایدار."],
-ht:["هیپ تراست","hip thrust","بالای پشت روی نیمکت، هالتر روی لگن. لگن را تا هم‌سطح تنه بالا ببر و باسن را منقبض کن.","کمر را بیش از حد قوس نده."],
+ht:["هیپ تراست دستگاه","hip thrust machine","بالشتک روی لگن، بالای پشت به تکیه‌گاه. لگن را بالا ببر، باسن را منقبض کن و آرام برگرد.","کمر را زیاد قوس نده."],
 lat:["زیربغل سیم‌کش از جلو","lat pulldown","میله را عریض‌تر از شانه بگیر و با پایین بردن آرنج تا بالای سینه بکش.","تاب نخور و پشت گردن نکش."],
 row:["قایقی سیم‌کش","seated cable row","سینه بالا، دسته را به سمت ناف بکش و کتف‌ها را جمع کن.","تنه عقب و جلو نرود."],
 db:["زیربغل دمبل تک‌خم","one arm dumbbell row","یک دست و زانو روی نیمکت، دمبل را به سمت لگن بکش.","تنه نچرخد."],
@@ -76,26 +81,38 @@ wc:["ساعد هالتر","barbell wrist curl","ساعد روی نیمکت، ف�
 cn:["کرانچ","crunch","زانو خم، شانه‌ها را با شکم از زمین بلند کن.","گردن را با دست نکش."],
 pl:["پلانک","plank","روی ساعد و پنجه، بدن یک خط و شکم و باسن سفت.","نفس را حبس نکن."]};
 const D=[
-["شنبه","#c0392b","پا و پشت (الف)",[["پا","sq3 lp le lcl cs"],["پشت","lat3 row db po be"]]],
-["یکشنبه","#2471a3","سینه و سرشانه (الف)",[["سینه","bp3 idb mp pd cr"],["سرشانه","ohp3 lr fr rr face"]]],
-["دوشنبه","#b7860b","دست و شکم",[["پشت بازو","cgb3 tr oh"],["جلو بازو و ساعد","bc3 ic pr hm wc"],["شکم","cn pl"]]],
-["چهارشنبه","#1e8449","پا و پشت (ب)",[["پا","hk rdl3 lg ht lcs cse"],["پشت","pu3 mr cg sh"]]],
-["پنجشنبه","#7d3c98","سینه و سرشانه (ب)",[["سینه","ib3 fp fl cl ps"],["سرشانه","sm3 ar clr rm face"]]]];
-const R={sq:"۶ تا ۱۰",lat:"۸ تا ۱۲",bp:"۶ تا ۱۰",ohp:"۸ تا ۱۲",cgb:"۸ تا ۱۰",bc:"۸ تا ۱۲",rdl:"۸ تا ۱۰",pu:"۶ تا ۱۰",ib:"۸ تا ۱۰",sm:"۸ تا ۱۲",lp:"۱۰ تا ۱۲",row:"۸ تا ۱۲",db:"۸ تا ۱۲",idb:"۸ تا ۱۲",mp:"۱۰ تا ۱۲",hk:"۸ تا ۱۲",mr:"۸ تا ۱۲",fp:"۸ تا ۱۲",lg:"۱۰ برای هر پا",pl:"۳۰ تا ۴۵ ثانیه",cn:"۱۵ تا ۲۰",wc:"۱۲ تا ۲۰",cse:"۱۵ تا ۲۰",ps:"نزدیک حد توان",lcl:"۱۰ تا ۱۵",lcs:"۱۰ تا ۱۵",pd:"۱۰ تا ۱۵",fl:"۱۰ تا ۱۵",tr:"۱۰ تا ۱۵",hm:"۱۰ تا ۱۵",ic:"۱۰ تا ۱۲",pr:"۱۰ تا ۱۲",oh:"۱۰ تا ۱۲",cg:"۱۰ تا ۱۲",ht:"۱۰ تا ۱۲",ar:"۱۰ تا ۱۲"};
+["روز ۱","#c0392b","پا و پشت (الف)",[["پا","sq3 lp le lcs cs"],["پشت","lat3 row db po gm"]]],
+["روز ۲","#2471a3","سینه و سرشانه (الف)",[["سینه","bp3 idb mp pd cr"],["سرشانه","ohp3 lr fr rr face"]]],
+["روز ۳","#b7860b","دست و شکم",[["پشت بازو","cgb3 bd oh"],["جلو بازو و ساعد","bc3 ic pr hm wc"],["شکم","cn pl"]]],
+["روز ۴","#1e8449","پا و پشت (ب)",[["پا","le dl3 lg ht lcs cse"],["پشت","pu3 ir cg sh"]]],
+["روز ۵","#7d3c98","سینه و سرشانه (ب)",[["سینه","ib3 fp fl cl ps"],["سرشانه","ss3 ar clr rm face"]]]];
+const R={ir:"۸ تا ۱۲",ss:"۸ تا ۱۲",dl:"۵ تا ۸",gm:"۸ تا ۱۲",bd:"۸ تا ۱۵",sq:"۶ تا ۱۰",lat:"۸ تا ۱۲",bp:"۶ تا ۱۰",ohp:"۸ تا ۱۲",cgb:"۸ تا ۱۰",bc:"۸ تا ۱۲",rdl:"۸ تا ۱۰",pu:"۶ تا ۱۰",ib:"۸ تا ۱۰",sm:"۸ تا ۱۲",lp:"۱۰ تا ۱۲",row:"۸ تا ۱۲",db:"۸ تا ۱۲",idb:"۸ تا ۱۲",mp:"۱۰ تا ۱۲",hk:"۸ تا ۱۲",mr:"۸ تا ۱۲",fp:"۸ تا ۱۲",lg:"۱۰ برای هر پا",pl:"۳۰ تا ۴۵ ثانیه",cn:"۱۵ تا ۲۰",wc:"۱۲ تا ۲۰",cse:"۱۵ تا ۲۰",ps:"نزدیک حد توان",lcl:"۱۰ تا ۱۵",lcs:"۱۰ تا ۱۵",pd:"۱۰ تا ۱۵",fl:"۱۰ تا ۱۵",tr:"۱۰ تا ۱۵",hm:"۱۰ تا ۱۵",ic:"۱۰ تا ۱۲",pr:"۱۰ تا ۱۲",oh:"۱۰ تا ۱۲",cg:"۱۰ تا ۱۲",ht:"۱۰ تا ۱۲",ar:"۱۰ تا ۱۲"};
 const nav=document.querySelector("nav"),out=document.getElementById("out");
 function show(i){const [,c,t,g]=D[i];document.documentElement.style.setProperty("--c",c);
 [...nav.children].forEach((b,j)=>b.setAttribute("aria-pressed",i==j));
 out.innerHTML=`<h2>${t}</h2>`+g.map(([n,l])=>`<h3>${n}</h3>`+l.split(" ").map(x=>{const k=x.replace("3",""),e=E[k],s=x.endsWith("3")?"۳":"۲";
 return `<details data-k="${k}"><summary>${e[0]}<small>${s} ست، ${R[k]||"۱۲ تا ۱۵"}${k=="pl"?"":k=="ps"||k=="lg"?"":" تکرار"}</small></summary><p>${e[2]}</p><p><b>مراقب باش:</b> ${e[3]}</p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[1]+" proper form")}">دیدن ویدیوی اجرا</a></details>`}).join("")).join("")}
 D.forEach((d,i)=>{const b=document.createElement("button");b.textContent=d[0];b.onclick=()=>show(i);nav.append(b)});
-show([1,2,0,3,4,0,0][new Date().getDay()]);
+let last=0;try{last=+localStorage.getItem("day")||0}catch(_){}
+nav.addEventListener("click",e=>{try{localStorage.setItem("day",[...nav.children].indexOf(e.target))}catch(_){}});
+show(D[last]?last:0);
 
 const RAW="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/";
-const NAMES=Object.fromEntries("sq=Barbell Squat|lp=Leg Press|le=Leg Extensions|lcl=Lying Leg Curls|lcs=Seated Leg Curl|cs=Standing Calf Raises|cse=Seated Calf Raise|hk=Hack Squat|rdl=Romanian Deadlift|lg=Dumbbell Lunges|ht=Barbell Hip Thrust|lat=Wide-Grip Lat Pulldown|row=Seated Cable Rows|db=One-Arm Dumbbell Row|po=Straight-Arm Pulldown|be=Hyperextensions (Back Extensions)|mr=Leverage Iso Row|cg=Close-Grip Front Lat Pulldown|sh=Dumbbell Shrug|bp=Barbell Bench Press - Medium Grip|idb=Incline Dumbbell Press|mp=Machine Bench Press|pd=Butterfly|cr=Cable Crossover|ib=Barbell Incline Bench Press - Medium Grip|fp=Dumbbell Bench Press|fl=Incline Dumbbell Flyes|cl=Low Cable Crossover|ps=Pushups|ohp=Dumbbell Shoulder Press|sm=Machine Shoulder (Military) Press|ar=Arnold Dumbbell Press|lr=Side Lateral Raise|clr=Standing Low-Pulley Deltoid Raise|fr=Front Dumbbell Raise|rr=Seated Bent-Over Rear Delt Raise|rm=Reverse Machine Flyes|face=Face Pull|cgb=Close-Grip Barbell Bench Press|tr=Triceps Pushdown - Rope Attachment|oh=Standing Dumbbell Triceps Extension|bc=Barbell Curl|ic=Incline Dumbbell Curl|pr=Preacher Curl|hm=Hammer Curls|wc=Palms-Up Barbell Wrist Curl Over A Bench|cn=Crunches|pl=Plank".split("|").map(x=>x.split("=")));
+const NAMES=Object.fromEntries("sq=Smith Machine Squat|lp=Leg Press|le=Leg Extensions|lcl=Lying Leg Curls|lcs=Seated Leg Curl|cs=Standing Calf Raises|cse=Seated Calf Raise|hk=Hack Squat|rdl=Romanian Deadlift|lg=Dumbbell Lunges|lat=Wide-Grip Lat Pulldown|row=Seated Cable Rows|db=One-Arm Dumbbell Row|po=Straight-Arm Pulldown|be=Hyperextensions (Back Extensions)|mr=Leverage Iso Row|cg=Close-Grip Front Lat Pulldown|sh=Dumbbell Shrug|bp=Barbell Bench Press - Medium Grip|idb=Incline Dumbbell Press|mp=Machine Bench Press|pd=Butterfly|cr=Cable Crossover|ib=Barbell Incline Bench Press - Medium Grip|fp=Dumbbell Bench Press|fl=Incline Dumbbell Flyes|cl=Low Cable Crossover|ps=Pushups|ohp=Dumbbell Shoulder Press|sm=Machine Shoulder (Military) Press|ar=Arnold Dumbbell Press|lr=Side Lateral Raise|clr=Standing Low-Pulley Deltoid Raise|fr=Front Dumbbell Raise|rr=Seated Bent-Over Rear Delt Raise|rm=Reverse Machine Flyes|face=Face Pull|cgb=Close-Grip Barbell Bench Press|tr=Triceps Pushdown - Rope Attachment|oh=Standing Dumbbell Triceps Extension|bc=Barbell Curl|ic=Incline Dumbbell Curl|pr=Preacher Curl|hm=Hammer Curls|wc=Palms-Up Barbell Wrist Curl Over A Bench|cn=Crunches|pl=Plank|ir=Dumbbell Incline Row|ss=Smith Machine Overhead Shoulder Press|dl=Barbell Deadlift|gm=Good Morning|bd=Bench Dips".split("|").map(x=>x.split("=")));
 const st=document.getElementById("st"),save=document.getElementById("save");
 let IMG={};try{IMG=JSON.parse(localStorage.getItem("img"))||{}}catch(_){}
-function pics(){out.querySelectorAll("details").forEach(d=>{const u=IMG[d.dataset.k];if(!u||d.querySelector(".fr"))return;
-const f=document.createElement("div");f.className="fr";u.forEach((s,i)=>f.insertAdjacentHTML("beforeend",`<figure><img src="${s}" crossorigin alt=""><figcaption>مرحله ${i+1}</figcaption></figure>`));d.querySelector("summary").after(f);d.querySelectorAll("img").forEach(x=>x.loading="lazy")})}
+delete IMG.sq;delete IMG.ht;
+let MINE={};try{MINE=JSON.parse(localStorage.getItem("mine"))||{}}catch(_){}
+function pics(){out.querySelectorAll("details").forEach(d=>{if(d.querySelector("input"))return;const k=d.dataset.k;
+d.querySelector("summary").insertAdjacentHTML("afterend",'<div class="fr"></div><label>فیلم یا ۳ تا ۴ عکس خودت: <input type="file" accept="video/*,image/*" multiple></label>');
+const box=d.querySelector(".fr"),draw=()=>box.innerHTML=(MINE[k]||IMG[k]||[]).map((s,i)=>`<figure><img src="${s}" crossorigin alt=""><figcaption>مرحله ${i+1}</figcaption></figure>`).join("");draw();
+d.querySelector("input").onchange=async e=>{const files=[...e.target.files];if(!files.length)return;try{const r=[];
+for(const f of files.slice(0,4)){if(f.type.startsWith("video"))r.push(...await grab(f));else r.push(shot(await createImageBitmap(f)))}
+MINE[k]=r.slice(0,4);draw();localStorage.setItem("mine",JSON.stringify(MINE))}catch(_){st.textContent="فایل خوانده یا ذخیره نشد."}}})}
+function shot(m){const w=m.videoWidth||m.width,h=m.videoHeight||m.height,c=document.createElement("canvas");c.width=360;c.height=360*h/w;c.getContext("2d").drawImage(m,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.7)}
+async function grab(f){const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.src=URL.createObjectURL(f);
+const wait=n=>new Promise((ok,no)=>{v.addEventListener(n,ok,{once:true});v.onerror=no});await wait("loadeddata");const r=[];
+for(const p of [.05,.35,.65,.95]){const q=wait("seeked");v.currentTime=v.duration*p;await q;r.push(shot(v))}URL.revokeObjectURL(v.src);return r}
 new MutationObserver(pics).observe(out,{childList:true});pics();
 save.onclick=async()=>{save.disabled=true;st.textContent="در حال دریافت فهرست…";
 try{await navigator.serviceWorker.ready;const c=await caches.open("gym-img");
@@ -103,8 +120,32 @@ const db=await (await fetch(RAW+"dist/exercises.json")).json();const by=Object.f
 let n=0,bad=[];const keys=Object.keys(NAMES);
 for(const k of keys){try{const u=by[NAMES[k].toLowerCase()].images.map(p=>RAW+"exercises/"+p.split("/").map(encodeURIComponent).join("/"));
 await c.addAll(u);IMG[k]=u}catch(_){bad.push(E[k][0])}st.textContent=`${++n} از ${keys.length}`}
-localStorage.setItem("img",JSON.stringify(IMG));out.querySelectorAll(".fr").forEach(x=>x.remove());pics();
+localStorage.setItem("img",JSON.stringify(IMG));{const i=[...nav.children].findIndex(b=>b.getAttribute("aria-pressed")=="true");show(i)}
 st.textContent="ذخیره شد و آفلاین کار می‌کند."+(bad.length?" بدون تصویر: "+bad.join("، "):"")}
 catch(_){st.textContent="دانلود نشد. اینترنت را بررسی کن و دوباره بزن."}save.disabled=false};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+
+const fa=n=>n.toLocaleString("fa-IR"),today=new Date().toDateString();
+let done={};try{const x=JSON.parse(localStorage.getItem("done"));if(x&&x.d==today)done=x.v}catch(_){}
+const keep=()=>{try{localStorage.setItem("done",JSON.stringify({d:today,v:done}))}catch(_){}};
+let au=null,end=0,tick=0,lock=null;
+document.body.insertAdjacentHTML("beforeend",'<div id="bar"><b id="clk" role="status">استراحت</b> <select id="dur" aria-label="مدت استراحت"><option value="60">۶۰ ثانیه</option><option value="90" selected>۹۰ ثانیه</option><option value="120">۲ دقیقه</option><option value="180">۳ دقیقه</option></select> <button id="stop">توقف</button> <button id="clr">پاک کردن تیک‌ها</button></div>');
+const $=i=>document.getElementById(i);
+try{$("dur").value=localStorage.getItem("dur")||"90"}catch(_){}
+$("dur").onchange=()=>{try{localStorage.setItem("dur",$("dur").value)}catch(_){}};
+function beep(){if(!au)return;for(let i=0;i<3;i++){const o=au.createOscillator(),g=au.createGain(),t=au.currentTime+i*.4;o.frequency.value=880;g.gain.value=.5;o.connect(g).connect(au.destination);o.start(t);o.stop(t+.25)}if(navigator.vibrate)navigator.vibrate([250,150,250,150,250])}
+function halt(msg){clearInterval(tick);end=0;$("clk").textContent=msg;if(lock){lock.release().catch(()=>{});lock=null}}
+async function rest(){au=au||new (window.AudioContext||window.webkitAudioContext)();au.resume();halt("");end=Date.now()+$("dur").value*1000;
+const run=()=>{if(!end)return;const s=Math.ceil((end-Date.now())/1000);if(s<=0){halt("ست بعدی!");beep()}else $("clk").textContent=fa(Math.floor(s/60))+":"+fa(s%60).padStart(2,"۰")};
+tick=setInterval(run,250);run();try{lock=await navigator.wakeLock.request("screen")}catch(_){}}
+$("stop").onclick=()=>halt("استراحت");
+const day=()=>[...nav.children].findIndex(b=>b.getAttribute("aria-pressed")=="true");
+function sets(){out.querySelectorAll("details").forEach(d=>{if(d.querySelector(".sets"))return;
+const id=day()+":"+d.dataset.k,n=d.querySelector("small").textContent.trim()[0]=="۳"?3:2;
+d.querySelector("summary").insertAdjacentHTML("beforeend",'<span class="sets"><span></span> <button type="button">ست تمام شد، استراحت</button></span>');
+const box=d.querySelector(".sets span"),btn=d.querySelector(".sets button"),paint=()=>{const c=done[id]||0;box.textContent="✅".repeat(c)+"⬜".repeat(n-c);btn.disabled=c>=n};paint();
+box.onclick=e=>{e.preventDefault();if(done[id]){done[id]--;keep();paint()}};
+btn.onclick=e=>{e.preventDefault();done[id]=(done[id]||0)+1;keep();paint();rest()}})}
+new MutationObserver(sets).observe(out,{childList:true});sets();
+$("clr").onclick=()=>{done={};keep();show(day())};
 </script></body></html>

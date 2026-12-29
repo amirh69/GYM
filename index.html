@@ -102,17 +102,8 @@ const NAMES=Object.fromEntries("sq=Smith Machine Squat|lp=Leg Press|le=Leg Exten
 const st=document.getElementById("st"),save=document.getElementById("save");
 let IMG={};try{IMG=JSON.parse(localStorage.getItem("img"))||{}}catch(_){}
 delete IMG.sq;delete IMG.ht;
-let MINE={};try{MINE=JSON.parse(localStorage.getItem("mine"))||{}}catch(_){}
-function pics(){out.querySelectorAll("details").forEach(d=>{if(d.querySelector("input"))return;const k=d.dataset.k;
-d.querySelector("summary").insertAdjacentHTML("afterend",'<div class="fr"></div><label>فیلم یا ۳ تا ۴ عکس خودت: <input type="file" accept="video/*,image/*" multiple></label>');
-const box=d.querySelector(".fr"),draw=()=>box.innerHTML=(MINE[k]||IMG[k]||[]).map((s,i)=>`<figure><img src="${s}" crossorigin alt=""><figcaption>مرحله ${i+1}</figcaption></figure>`).join("");draw();
-d.querySelector("input").onchange=async e=>{const files=[...e.target.files];if(!files.length)return;try{const r=[];
-for(const f of files.slice(0,4)){if(f.type.startsWith("video"))r.push(...await grab(f));else r.push(shot(await createImageBitmap(f)))}
-MINE[k]=r.slice(0,4);draw();localStorage.setItem("mine",JSON.stringify(MINE))}catch(_){st.textContent="فایل خوانده یا ذخیره نشد."}}})}
-function shot(m){const w=m.videoWidth||m.width,h=m.videoHeight||m.height,c=document.createElement("canvas");c.width=360;c.height=360*h/w;c.getContext("2d").drawImage(m,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.7)}
-async function grab(f){const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.src=URL.createObjectURL(f);
-const wait=n=>new Promise((ok,no)=>{v.addEventListener(n,ok,{once:true});v.onerror=no});await wait("loadeddata");const r=[];
-for(const p of [.05,.35,.65,.95]){const q=wait("seeked");v.currentTime=v.duration*p;await q;r.push(shot(v))}URL.revokeObjectURL(v.src);return r}
+function pics(){out.querySelectorAll("details").forEach(d=>{const u=IMG[d.dataset.k];if(!u||d.querySelector(".fr"))return;
+d.querySelector("summary").insertAdjacentHTML("afterend",'<div class="fr">'+u.slice(0,2).map((s,i)=>`<figure><img src="${s}" crossorigin loading="lazy" alt=""><figcaption>مرحله ${i+1}</figcaption></figure>`).join("")+"</div>")})}
 new MutationObserver(pics).observe(out,{childList:true});pics();
 save.onclick=async()=>{save.disabled=true;st.textContent="در حال دریافت فهرست…";
 try{await navigator.serviceWorker.ready;const c=await caches.open("gym-img");

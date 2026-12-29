@@ -19,7 +19,7 @@ h2{border-bottom:6px solid var(--c);margin:1rem 0 .6rem}h3{margin:1rem 0 .3rem;c
 details{background:var(--card);border-inline-start:6px solid var(--c);margin:.4rem 0;padding:.5rem .8rem}
 summary{cursor:pointer;font-weight:700}summary small{font-weight:400;color:var(--mut);display:block}
 a{color:inherit}
-.fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}</style></head><body><main>
+.fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}.wu{background:var(--card);border:2px dashed var(--c);padding:.5rem .8rem;margin:.8rem 0}.wu ul{margin:.3rem 0;padding-inline-start:1.2rem}</style></head><body><main>
 <h1>راهنمای حرکات</h1>
 <p>روز را انتخاب کن و روی هر حرکت بزن. قبل از حرکت اول گرم کن و اگر درد تیز داشتی، ادامه نده.</p>
 <p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span></p><nav></nav><div id="out"></div>
@@ -105,10 +105,10 @@ const SA=[["سینه","bp3 idb mp pd cr"],["سرشانه","ohp3 lr fr rr face"]]
 const D=[
 ["روز ۱","#c0392b","پا و پشت (الف)",[...LA,core("pl3")]],
 ["روز ۲","#2471a3","سینه و سرشانه (الف)",[...SA,core("cn3")]],
-["روز ۳","#b7860b","دست",[...A,core("hl3")]],
+["روز ۳","#b7860b","دست (الف)",[...A,core("hl3")]],
 ["روز ۴","#1e8449","پا و پشت (ب)",[...LB,core("dg3")]],
 ["روز ۵","#7d3c98","سینه و سرشانه (ب)",[...SB,core("rt3")]],
-["روز ۶","#a04000","دست",[["پشت بازو","pb3 oc kb cp rv"],["جلو بازو","cb3 al rc ch sc"],core("sp3")]]];
+["روز ۶","#a04000","دست (ب)",[["پشت بازو","pb3 oc kb cp rv"],["جلو بازو","cb3 al rc ch sc"],core("sp3")]]];
 const R={pb:"۸ تا ۱۲",cb:"۸ تا ۱۲",cp:"نزدیک حد توان",sk:"۸ تا ۱۲",cc:"۱۰ تا ۱۵",hl:"۸ تا ۱۵",dg:"۸ تا ۱۰ هر طرف",rt:"۱۵ تا ۲۰",sp:"۲۰ تا ۴۰ ثانیه",ir:"۸ تا ۱۲",ss:"۸ تا ۱۲",dl:"۵ تا ۸",gm:"۸ تا ۱۲",bd:"۸ تا ۱۵",sq:"۶ تا ۱۰",lat:"۸ تا ۱۲",bp:"۶ تا ۱۰",ohp:"۸ تا ۱۲",cgb:"۸ تا ۱۰",bc:"۸ تا ۱۲",rdl:"۸ تا ۱۰",pu:"۶ تا ۱۰",ib:"۸ تا ۱۰",sm:"۸ تا ۱۲",lp:"۱۰ تا ۱۲",row:"۸ تا ۱۲",db:"۸ تا ۱۲",idb:"۸ تا ۱۲",mp:"۱۰ تا ۱۲",hk:"۸ تا ۱۲",mr:"۸ تا ۱۲",fp:"۸ تا ۱۲",lg:"۱۰ برای هر پا",pl:"۳۰ تا ۴۵ ثانیه",cn:"۱۵ تا ۲۰",wc:"۱۲ تا ۲۰",cse:"۱۵ تا ۲۰",ps:"نزدیک حد توان",lcl:"۱۰ تا ۱۵",lcs:"۱۰ تا ۱۵",pd:"۱۰ تا ۱۵",fl:"۱۰ تا ۱۵",tr:"۱۰ تا ۱۵",hm:"۱۰ تا ۱۵",ic:"۱۰ تا ۱۲",pr:"۱۰ تا ۱۲",oh:"۱۰ تا ۱۲",cg:"۱۰ تا ۱۲",ht:"۱۰ تا ۱۲",ar:"۱۰ تا ۱۲"};
 const nav=document.querySelector("nav"),out=document.getElementById("out");
 function show(i){const [,c,t,g]=D[i];document.documentElement.style.setProperty("--c",c);
@@ -172,4 +172,17 @@ b.onclick=()=>{if(fin[i])delete fin[i];else{fin[i]=new Date().toLocaleDateString
 try{localStorage.setItem("fin",JSON.stringify(fin))}catch(_){}b.remove();marks();endBtn()}}
 new MutationObserver(endBtn).observe(out,{childList:true});marks();
 {const n=D.findIndex((_,i)=>!fin[i]);if(Object.keys(fin).length&&n>=0)show(n);else endBtn()}
+
+const WU=[["۵ دقیقه دوچرخه یا تردمیل آرام","چرخش لگن و زانو، تاب دادن پا: هر کدام ۱۰ بار","۱۵ اسکوات بدون وزنه و ۱۰ پل باسن","چرخش شانه و گربه و شتر: ۱۰ بار","قبل از اسکوات، ددلیفت و زیربغل، ۲ ست سبک"],
+["۵ دقیقه الپتیکال یا تردمیل آرام","چرخش دست و شانه: هر جهت ۱۰ بار","۱۰ شنا روی دیوار و ۱۵ فیس‌پول خیلی سبک","چرخش خارجی شانه با کش: ۱۲ بار","قبل از پرس سینه و پرس سرشانه، ۲ ست سبک"],
+["۵ دقیقه روئینگ یا تردمیل آرام","چرخش مچ، آرنج و شانه: هر کدام ۱۰ بار","یک ست سبک ۱۵ تایی جلو بازو و پشت بازو","قبل از دو حرکت اول، ۱ تا ۲ ست سبک"]];
+const CD=[["کشش جلو ران و پشت ران","کشش باسن و ساق","آویزان شدن از میله یا کشش زیربغل"],
+["کشش سینه کنار چارچوب","کشش سرشانه با دست جلوی بدن","کشش پشت بازو بالای سر"],
+["کشش جلو بازو با دست عقب","کشش پشت بازو بالای سر","کشش ساعد، کف دست رو به بالا و پایین"]];
+function warm(){if(out.querySelector(".wu"))return;const t=day()%3;
+const box=(h,l)=>`<div class="wu"><b>${h}</b><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+out.querySelector("h2").insertAdjacentHTML("afterend",box("گرم کردن (۸ تا ۱۰ دقیقه)",WU[t]));
+const c=box("سرد کردن (۵ دقیقه)",["۲ تا ۳ دقیقه راه رفتن آرام",...CD[t].map(x=>x+": ۳۰ ثانیه")]),f=out.querySelector("#fin");
+f?f.parentElement.insertAdjacentHTML("beforebegin",c):out.insertAdjacentHTML("beforeend",c)}
+new MutationObserver(warm).observe(out,{childList:true});warm();
 </script></body></html>

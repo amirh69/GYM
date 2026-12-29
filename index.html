@@ -22,7 +22,7 @@ a{color:inherit}
 .fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}.wu{background:var(--card);border:2px dashed var(--c);padding:.5rem .8rem;margin:.8rem 0}.wu ul{margin:.3rem 0;padding-inline-start:1.2rem}.wi{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.5rem}</style></head><body><main>
 <h1>راهنمای حرکات</h1>
 <p>روز را انتخاب کن و روی هر حرکت بزن. قبل از حرکت اول گرم کن و اگر درد تیز داشتی، ادامه نده.</p>
-<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span></p><nav></nav><div id="out"></div>
+<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۱۷</small></p><nav></nav><div id="out"></div>
 </main>
 <script>
 // key: [نام, English, طریقه اجرا, مراقب باش]
@@ -206,4 +206,5 @@ out.querySelector("h2").insertAdjacentHTML("afterend",box("گرم کردن (۸ �
 const c=box("سرد کردن (۵ دقیقه)",CD[t]),f=out.querySelector("#fin");
 f?f.parentElement.insertAdjacentHTML("beforebegin",c):out.insertAdjacentHTML("beforeend",c)}
 new MutationObserver(warm).observe(out,{childList:true});warm();
+if(navigator.onLine&&Object.keys(NAMES).some(k=>!IMG[k]))save.onclick();
 </script></body></html>

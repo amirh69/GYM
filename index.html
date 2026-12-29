@@ -19,7 +19,7 @@ h2{border-bottom:6px solid var(--c);margin:1rem 0 .6rem}h3{margin:1rem 0 .3rem;c
 details{background:var(--card);border-inline-start:6px solid var(--c);margin:.4rem 0;padding:.5rem .8rem}
 summary{cursor:pointer;font-weight:700}summary small{font-weight:400;color:var(--mut);display:block}
 a{color:inherit}
-.fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}.wu{background:var(--card);border:2px dashed var(--c);padding:.5rem .8rem;margin:.8rem 0}.wu ul{margin:.3rem 0;padding-inline-start:1.2rem}</style></head><body><main>
+.fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}.wu{background:var(--card);border:2px dashed var(--c);padding:.5rem .8rem;margin:.8rem 0}.wu ul{margin:.3rem 0;padding-inline-start:1.2rem}.wi{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.5rem}</style></head><body><main>
 <h1>راهنمای حرکات</h1>
 <p>روز را انتخاب کن و روی هر حرکت بزن. قبل از حرکت اول گرم کن و اگر درد تیز داشتی، ادامه نده.</p>
 <p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span></p><nav></nav><div id="out"></div>
@@ -173,16 +173,37 @@ try{localStorage.setItem("fin",JSON.stringify(fin))}catch(_){}b.remove();marks()
 new MutationObserver(endBtn).observe(out,{childList:true});marks();
 {const n=D.findIndex((_,i)=>!fin[i]);if(Object.keys(fin).length&&n>=0)show(n);else endBtn()}
 
-const WU=[["۵ دقیقه دوچرخه یا تردمیل آرام","چرخش لگن و زانو، تاب دادن پا: هر کدام ۱۰ بار","۱۵ اسکوات بدون وزنه و ۱۰ پل باسن","چرخش شانه و گربه و شتر: ۱۰ بار","قبل از اسکوات، ددلیفت و زیربغل، ۲ ست سبک"],
-["۵ دقیقه الپتیکال یا تردمیل آرام","چرخش دست و شانه: هر جهت ۱۰ بار","۱۰ شنا روی دیوار و ۱۵ فیس‌پول خیلی سبک","چرخش خارجی شانه با کش: ۱۲ بار","قبل از پرس سینه و پرس سرشانه، ۲ ست سبک"],
-["۵ دقیقه روئینگ یا تردمیل آرام","چرخش مچ، آرنج و شانه: هر کدام ۱۰ بار","یک ست سبک ۱۵ تایی جلو بازو و پشت بازو","قبل از دو حرکت اول، ۱ تا ۲ ست سبک"]];
-const CD=[["کشش جلو ران و پشت ران","کشش باسن و ساق","آویزان شدن از میله یا کشش زیربغل"],
-["کشش سینه کنار چارچوب","کشش سرشانه با دست جلوی بدن","کشش پشت بازو بالای سر"],
-["کشش جلو بازو با دست عقب","کشش پشت بازو بالای سر","کشش ساعد، کف دست رو به بالا و پایین"]];
+// key: [نام, English, توضیح, نام عکس در منبع]
+const W={
+bike:["دوچرخه ثابت","easy bike warm up","۵ دقیقه آرام، طوری که بتوانی حرف بزنی. تردمیل هم خوب است.","Bicycling, Stationary"],
+walk:["راه رفتن آرام","treadmill walk","روی تردمیل آرام راه برو تا نفس عادی شود.","Walking, Treadmill"],
+ell:["الپتیکال","elliptical warm up","۵ دقیقه آرام با دست و پا.","Elliptical Trainer"],
+rowm:["دستگاه روئینگ","rowing machine technique","۵ دقیقه آرام؛ اول پا، بعد تنه، بعد دست.","Rowing, Stationary"],
+hip:["چرخش لگن","standing hip circles","دست به کمر، لگن را دایره‌وار بچرخان؛ هر جهت ۱۰ بار.","Standing Hip Circles"],
+swing:["تاب دادن پا","leg swings","به دیوار تکیه کن و پا را آرام جلو و عقب تاب بده؛ هر پا ۱۰ بار.","Front Leg Raises"],
+bsq:["اسکوات بدون وزنه","bodyweight squat","۱۵ بار آرام بنشین و بلند شو.","Bodyweight Squat"],
+brg:["پل باسن","glute bridge","به پشت، زانو خم، لگن را بالا ببر؛ ۱۰ بار.","Butt Lift (Bridge)"],
+cat:["گربه و شتر","cat cow stretch","چهار دست و پا، کمر را آرام گرد و بعد گود کن؛ ۱۰ بار.","Cat Stretch"],
+arm:["چرخش دست و شانه","arm circles","دست‌ها باز، دایره بزن؛ هر جهت ۱۰ بار.","Arm Circles"],
+wpu:["شنا روی دیوار یا نیمکت","incline push up","دست روی دیوار یا لبه نیمکت، ۱۰ شنای آرام.","Incline Push-Up"],
+er:["چرخش خارجی شانه با کش","band external rotation","آرنج چسبیده به پهلو و خم ۹۰ درجه، ساعد را به بیرون ببر؛ ۱۲ بار.","External Rotation with Band"],
+light:["ست سبک","warm up sets","قبل از دو حرکت سنگین اول، ۱ تا ۲ ست با وزنه خیلی سبک بزن.",""],
+quad:["کشش جلو ران","standing quad stretch","ایستاده مچ پا را بگیر و پاشنه را به باسن نزدیک کن؛ هر پا ۳۰ ثانیه.","Standing Elevated Quad Stretch"],
+ham:["کشش پشت ران","standing hamstring stretch","از لگن خم شو و دست را به سمت پنجه ببر؛ ۳۰ ثانیه.","Standing Toe Touches"],
+calf:["کشش ساق","wall calf stretch","دست روی دیوار، یک پا عقب و پاشنه روی زمین؛ هر پا ۳۰ ثانیه.","Calf Stretch Hands Against Wall"],
+lats:["کشش زیربغل","lat stretch","میله‌ای را بگیر و لگن را عقب ببر؛ ۳۰ ثانیه.","Dynamic Back Stretch"],
+chest:["کشش سینه","doorway chest stretch","ساعد روی چارچوب در، تنه را آرام جلو ببر؛ ۳۰ ثانیه.","Chest And Front Of Shoulder Stretch"],
+shld:["کشش سرشانه","cross body shoulder stretch","دست صاف را با دست دیگر به سمت سینه بکش؛ هر طرف ۳۰ ثانیه.","Shoulder Stretch"],
+tri:["کشش پشت بازو","overhead triceps stretch","آرنج بالای سر، آرام با دست دیگر به عقب ببر؛ هر طرف ۳۰ ثانیه.","Triceps Stretch"],
+bis:["کشش جلو بازو","standing biceps stretch","دست‌ها پشت کمر قلاب و صاف، آرام بالا ببر؛ ۳۰ ثانیه.","Standing Biceps Stretch"],
+fore:["کشش ساعد","forearm wrist stretch","دست صاف جلو، انگشت‌ها را آرام به عقب و پایین بکش؛ ۳۰ ثانیه.","Kneeling Forearm Stretch"]};
+const WU=["bike hip swing bsq brg cat light","ell arm wpu er light","rowm arm wpu light"],CD=["walk quad ham calf lats","walk chest shld tri","walk bis tri fore"];
+if(typeof NAMES!="undefined")for(const k in W){E["w_"+k]=[W[k][0]];if(W[k][3])NAMES["w_"+k]=W[k][3]}
 function warm(){if(out.querySelector(".wu"))return;const t=day()%3;
-const box=(h,l)=>`<div class="wu"><b>${h}</b><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+const item=k=>{const w=W[k],u=typeof IMG!="undefined"&&IMG["w_"+k];return `<div class="wi"><b>${w[0]}</b><p>${w[2]}</p>`+(u?'<div class="fr">'+u.slice(0,2).map(s=>`<figure><img src="${s}" crossorigin loading="lazy" alt="${w[0]}"></figure>`).join("")+"</div>":"")+`<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(w[1])}">دیدن ویدیو</a></div>`};
+const box=(h,l)=>`<div class="wu"><b>${h}</b>${l.split(" ").map(item).join("")}</div>`;
 out.querySelector("h2").insertAdjacentHTML("afterend",box("گرم کردن (۸ تا ۱۰ دقیقه)",WU[t]));
-const c=box("سرد کردن (۵ دقیقه)",["۲ تا ۳ دقیقه راه رفتن آرام",...CD[t].map(x=>x+": ۳۰ ثانیه")]),f=out.querySelector("#fin");
+const c=box("سرد کردن (۵ دقیقه)",CD[t]),f=out.querySelector("#fin");
 f?f.parentElement.insertAdjacentHTML("beforebegin",c):out.insertAdjacentHTML("beforeend",c)}
 new MutationObserver(warm).observe(out,{childList:true});warm();
 </script></body></html>

@@ -19,10 +19,12 @@ h2{border-bottom:6px solid var(--c);margin:1rem 0 .6rem}h3{margin:1rem 0 .3rem;c
 details{background:var(--card);border-inline-start:6px solid var(--c);margin:.4rem 0;padding:.5rem .8rem}
 summary{cursor:pointer;font-weight:700}summary small{font-weight:400;color:var(--mut);display:block}
 a{color:inherit}
-.fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#vol,#plan{font:inherit;max-width:100%}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}.wu{background:var(--card);border:2px dashed var(--c);padding:.5rem .8rem;margin:.8rem 0}.wu ul{margin:.3rem 0;padding-inline-start:1.2rem}.wi{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.5rem}</style></head><body><main>
+.fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#vol,#plan{font:inherit;max-width:100%}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}.wu{background:var(--card);border:2px dashed var(--c);padding:.5rem .8rem;margin:.8rem 0}.wu ul{margin:.3rem 0;padding-inline-start:1.2rem}.wi{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.5rem}#me input,#me select,#me button{font:inherit}</style></head><body><main>
 <h1>راهنمای حرکات</h1>
 <p>روز را انتخاب کن و روی هر حرکت بزن. قبل از حرکت اول گرم کن و اگر درد تیز داشتی، ادامه نده.</p>
-<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۱۹</small></p><p><label>نوع برنامه <select id="plan"><option value="6">۶ روزه: پا و پشت، سینه و سرشانه، دست</option><option value="5">۵ روزه: بالاتنه، پایین‌تنه و ترکیبی</option></select></label></p><p><label>حجم تمرین <select id="vol"><option value="med">میانی: ۹ حرکت</option><option value="full">کامل: ۱۱ حرکت</option></select></label></p><nav></nav><div id="out"></div>
+<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۲۰</small></p><p><label>نوع برنامه <select id="plan"><option value="6">۶ روزه: پا و پشت، سینه و سرشانه، دست</option><option value="5">۵ روزه: بالاتنه، پایین‌تنه و ترکیبی</option></select></label></p><p><label>حجم تمرین <select id="vol"><option value="med">میانی: ۹ حرکت</option><option value="full">کامل: ۱۱ حرکت</option></select></label></p><details id="me"><summary>مشخصات و تغذیه من</summary><p><label>قد (سانتی‌متر) <input id="h" type="number" min="120" max="230"></label></p><p><label>وزن (کیلو) <input id="w" type="number" min="30" max="250"></label></p><p><label>سن <input id="age" type="number" min="13" max="90"></label></p>
+<p><label>هدف <select id="goal"><option value="gain">عضله‌سازی</option><option value="fat">کم کردن چربی و ساختن عضله</option></select></label></p>
+<button id="go" type="button">ذخیره و محاسبه</button></details><div id="adv" class="wu"></div><nav></nav><div id="out"></div>
 </main>
 <script>
 // key: [نام, English, طریقه اجرا, مراقب باش]
@@ -221,4 +223,18 @@ new MutationObserver(warm).observe(out,{childList:true});warm();
 if(navigator.onLine&&Object.keys(NAMES).some(k=>!IMG[k]))save.onclick();
 {const p=document.getElementById("plan");p.value=PLAN;p.onchange=()=>{try{localStorage.setItem("plan",p.value);localStorage.removeItem("done");localStorage.removeItem("day");location.reload()}catch(_){}}}
 {const v=document.getElementById("vol");v.value=VOL;v.onchange=()=>{try{localStorage.setItem("vol",v.value);location.reload()}catch(_){}}}
+{const el=x=>document.getElementById(x),F=["h","w","age","goal"];let P=null;try{P=JSON.parse(localStorage.getItem("my_prof"))}catch(_){}
+function advise(){if(P){const bmi=P.w/(P.h/100)**2,n=x=>Math.round(x).toLocaleString("fa-IR"),young=P.age<18;
+let t=`شاخص توده بدنی: ${bmi.toLocaleString("fa-IR",{maximumFractionDigits:1})}. `;
+if(young)t+="زیر ۱۸ سال: فقط با نظارت مربی و با وزنه سبک تمرین کن و رژیم نگیر.";
+else{t+=`پروتئین روزانه حدود ${n(P.w*1.6)} تا ${n(P.w*2)} گرم. `;
+if(bmi<18.5)t+="کم‌وزن هستی: کمی بیشتر از قبل غذا بخور و کالری را کم نکن.";
+else if(P.goal=="fat")t+="کالری را کمی کم کن (حدود ۲۰۰ تا ۴۰۰) و ۲ تا ۳ بار در هفته ۲۰ تا ۳۰ دقیقه پیاده‌روی تند یا دوچرخه داشته باش.";
+else t+="حدود ۲۰۰ تا ۳۰۰ کالری بیشتر بخور."}
+if(bmi>=30||P.age>=45)t+=" قبل از شروع با پزشک مشورت کن.";
+el("adv").textContent=t+" اگر بیماری یا آسیب داری، اول از پزشک بپرس."}else el("adv").textContent="اول مشخصاتت را وارد کن."}
+if(P)F.forEach(k=>el(k).value=P[k]);else el("me").open=true;advise();
+el("go").onclick=()=>{const p={};F.forEach(k=>p[k]=el(k).value);
+if(!(p.h>=120&&p.h<=230&&p.w>=30&&p.w<=250&&p.age>=13&&p.age<=90)){el("adv").textContent="قد، وزن و سن را درست وارد کن.";return}
+P=p;try{localStorage.setItem("my_prof",JSON.stringify(p))}catch(_){}el("me").open=false;advise()}}
 </script></body></html>

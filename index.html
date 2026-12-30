@@ -19,10 +19,10 @@ h2{border-bottom:6px solid var(--c);margin:1rem 0 .6rem}h3{margin:1rem 0 .3rem;c
 details{background:var(--card);border-inline-start:6px solid var(--c);margin:.4rem 0;padding:.5rem .8rem}
 summary{cursor:pointer;font-weight:700}summary small{font-weight:400;color:var(--mut);display:block}
 a{color:inherit}
-.fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}.wu{background:var(--card);border:2px dashed var(--c);padding:.5rem .8rem;margin:.8rem 0}.wu ul{margin:.3rem 0;padding-inline-start:1.2rem}.wi{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.5rem}</style></head><body><main>
+.fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#plan{font:inherit;max-width:100%}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}.wu{background:var(--card);border:2px dashed var(--c);padding:.5rem .8rem;margin:.8rem 0}.wu ul{margin:.3rem 0;padding-inline-start:1.2rem}.wi{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.5rem}</style></head><body><main>
 <h1>راهنمای حرکات</h1>
 <p>روز را انتخاب کن و روی هر حرکت بزن. قبل از حرکت اول گرم کن و اگر درد تیز داشتی، ادامه نده.</p>
-<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۱۷</small></p><nav></nav><div id="out"></div>
+<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۱۸</small></p><p><label>نوع برنامه <select id="plan"><option value="6">۶ روزه: پا و پشت، سینه و سرشانه، دست</option><option value="5">۵ روزه: بالاتنه، پایین‌تنه و ترکیبی</option></select></label></p><nav></nav><div id="out"></div>
 </main>
 <script>
 // key: [نام, English, طریقه اجرا, مراقب باش]
@@ -109,6 +109,16 @@ const D=[
 ["روز ۴","#1e8449","پا و پشت (ب)",[...LB,core("dg3")]],
 ["روز ۵","#7d3c98","سینه و سرشانه (ب)",[...SB,core("rt3")]],
 ["روز ۶","#a04000","دست (ب)",[["پشت بازو","pb3 oc kb cp rv"],["جلو بازو","cb3 al rc ch sc"],core("sp3")]]];
+const D6=D.map((d,i)=>[...d.slice(0,4),i%3]);
+const K5=k=>["شکم و کور",k],D5=[
+["بالاتنه",[["بالاتنه","bp3 lat3 ohp row idb lr bc tr pd face"],K5("pl3")],1],
+["پایین‌تنه",[["پایین‌تنه","sq3 rdl3 lp le lcs cs ad ab lg ht"],K5("cn3")],0],
+["سینه و سرشانه",[["سینه","ib3 fp fl cl ps"],["سرشانه","ss3 ar clr rm face"],K5("hl3")],1],
+["پا و پشت",[["پا","dl3 lg ht ad ab cse"],["پشت","pu3 ir cg sh"],K5("dg3")],0],
+["دست",[["پشت بازو","cgb3 bd oh tr sk"],["جلو بازو","bc3 ic pr hm cc"],K5("rt3")],2]
+].map(([t,g,w],i)=>[D6[i][0],D6[i][1],t,g,w]);
+let PLAN="6";try{PLAN=localStorage.getItem("plan")||"6"}catch(_){}
+D.length=0;D.push(...(PLAN=="5"?D5:D6));
 const R={pb:"۸ تا ۱۲",cb:"۸ تا ۱۲",cp:"نزدیک حد توان",sk:"۸ تا ۱۲",cc:"۱۰ تا ۱۵",hl:"۸ تا ۱۵",dg:"۸ تا ۱۰ هر طرف",rt:"۱۵ تا ۲۰",sp:"۲۰ تا ۴۰ ثانیه",ir:"۸ تا ۱۲",ss:"۸ تا ۱۲",dl:"۵ تا ۸",gm:"۸ تا ۱۲",bd:"۸ تا ۱۵",sq:"۶ تا ۱۰",lat:"۸ تا ۱۲",bp:"۶ تا ۱۰",ohp:"۸ تا ۱۲",cgb:"۸ تا ۱۰",bc:"۸ تا ۱۲",rdl:"۸ تا ۱۰",pu:"۶ تا ۱۰",ib:"۸ تا ۱۰",sm:"۸ تا ۱۲",lp:"۱۰ تا ۱۲",row:"۸ تا ۱۲",db:"۸ تا ۱۲",idb:"۸ تا ۱۲",mp:"۱۰ تا ۱۲",hk:"۸ تا ۱۲",mr:"۸ تا ۱۲",fp:"۸ تا ۱۲",lg:"۱۰ برای هر پا",pl:"۳۰ تا ۴۵ ثانیه",cn:"۱۵ تا ۲۰",wc:"۱۲ تا ۲۰",cse:"۱۵ تا ۲۰",ps:"نزدیک حد توان",lcl:"۱۰ تا ۱۵",lcs:"۱۰ تا ۱۵",pd:"۱۰ تا ۱۵",fl:"۱۰ تا ۱۵",tr:"۱۰ تا ۱۵",hm:"۱۰ تا ۱۵",ic:"۱۰ تا ۱۲",pr:"۱۰ تا ۱۲",oh:"۱۰ تا ۱۲",cg:"۱۰ تا ۱۲",ht:"۱۰ تا ۱۲",ar:"۱۰ تا ۱۲"};
 const nav=document.querySelector("nav"),out=document.getElementById("out");
 function show(i){const [,c,t,g]=D[i];document.documentElement.style.setProperty("--c",c);
@@ -163,13 +173,13 @@ btn.onclick=e=>{e.preventDefault();done[id]=(done[id]||0)+1;keep();paint();rest(
 new MutationObserver(sets).observe(out,{childList:true});sets();
 $("clr").onclick=()=>{done={};keep();show(day())};
 
-let fin={};try{fin=JSON.parse(localStorage.getItem("fin"))||{}}catch(_){}
+let fin={};try{fin=JSON.parse(localStorage.getItem(PLAN=="5"?"fin5":"fin"))||{}}catch(_){}
 function marks(){[...nav.children].forEach((b,i)=>b.textContent=D[i][0]+(fin[i]?" ✅":""))}
 function endBtn(){if(out.querySelector("#fin"))return;const i=day();
 out.insertAdjacentHTML("beforeend",'<p><button type="button" id="fin"></button></p>');const b=out.querySelector("#fin");
 b.textContent=fin[i]?"✅ انجام شده (برای برداشتن تیک بزن)":"تمرین این روز تمام شد";
 b.onclick=()=>{if(fin[i])delete fin[i];else{fin[i]=new Date().toLocaleDateString("fa-IR");if(D.every((_,j)=>fin[j])){fin={};$("clk").textContent="چرخه کامل شد!"}}
-try{localStorage.setItem("fin",JSON.stringify(fin))}catch(_){}b.remove();marks();endBtn()}}
+try{localStorage.setItem(PLAN=="5"?"fin5":"fin",JSON.stringify(fin))}catch(_){}b.remove();marks();endBtn()}}
 new MutationObserver(endBtn).observe(out,{childList:true});marks();
 {const n=D.findIndex((_,i)=>!fin[i]);if(Object.keys(fin).length&&n>=0)show(n);else endBtn()}
 
@@ -199,7 +209,7 @@ bis:["کشش جلو بازو","standing biceps stretch","دست‌ها پشت ک
 fore:["کشش ساعد","forearm wrist stretch","دست صاف جلو، انگشت‌ها را آرام به عقب و پایین بکش؛ ۳۰ ثانیه.","Kneeling Forearm Stretch"]};
 const WU=["bike hip swing bsq brg cat light","ell arm wpu er light","rowm arm wpu light"],CD=["walk quad ham calf lats","walk chest shld tri","walk bis tri fore"];
 if(typeof NAMES!="undefined")for(const k in W){E["w_"+k]=[W[k][0]];if(W[k][3])NAMES["w_"+k]=W[k][3]}
-function warm(){if(out.querySelector(".wu"))return;const t=day()%3;
+function warm(){if(out.querySelector(".wu"))return;const t=D[day()][4];
 const item=k=>{const w=W[k],u=typeof IMG!="undefined"&&IMG["w_"+k];return `<div class="wi"><b>${w[0]}</b><p>${w[2]}</p>`+(u?'<div class="fr">'+u.slice(0,2).map(s=>`<figure><img src="${s}" crossorigin loading="lazy" alt="${w[0]}"></figure>`).join("")+"</div>":"")+`<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(w[1])}">دیدن ویدیو</a></div>`};
 const box=(h,l)=>`<div class="wu"><b>${h}</b>${l.split(" ").map(item).join("")}</div>`;
 out.querySelector("h2").insertAdjacentHTML("afterend",box("گرم کردن (۸ تا ۱۰ دقیقه)",WU[t]));
@@ -207,4 +217,5 @@ const c=box("سرد کردن (۵ دقیقه)",CD[t]),f=out.querySelector("#fin")
 f?f.parentElement.insertAdjacentHTML("beforebegin",c):out.insertAdjacentHTML("beforeend",c)}
 new MutationObserver(warm).observe(out,{childList:true});warm();
 if(navigator.onLine&&Object.keys(NAMES).some(k=>!IMG[k]))save.onclick();
+{const p=document.getElementById("plan");p.value=PLAN;p.onchange=()=>{try{localStorage.setItem("plan",p.value);localStorage.removeItem("done");localStorage.removeItem("day");location.reload()}catch(_){}}}
 </script></body></html>

@@ -22,7 +22,7 @@ a{color:inherit}
 .fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#vol,#plan{font:inherit;max-width:100%}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}.wu{background:var(--card);border:2px dashed var(--c);padding:.5rem .8rem;margin:.8rem 0}.wu ul{margin:.3rem 0;padding-inline-start:1.2rem}.wi{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.5rem}#me input,#me select,#me button{font:inherit}</style></head><body><main>
 <h1>راهنمای حرکات</h1>
 <p>روز را انتخاب کن و روی هر حرکت بزن. قبل از حرکت اول گرم کن و اگر درد تیز داشتی، ادامه نده.</p>
-<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۲۱</small></p><p><label>نوع برنامه <select id="plan"><option value="6">۶ روزه: پا و پشت، سینه و سرشانه، دست</option><option value="5">۵ روزه: بالاتنه، پایین‌تنه و ترکیبی</option></select></label></p><p><label>حجم تمرین <select id="vol"><option value="med">میانی: ۹ حرکت</option><option value="full">کامل: ۱۱ حرکت</option></select></label></p><details id="me"><summary>مشخصات و تغذیه من</summary><p><label>قد (سانتی‌متر) <input id="h" type="number" min="120" max="230"></label></p><p><label>وزن (کیلو) <input id="w" type="number" min="30" max="250"></label></p><p><label>سن <input id="age" type="number" min="13" max="90"></label></p>
+<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۲۲</small></p><p><label>نوع برنامه <select id="plan"><option value="6">۶ روزه: پا و پشت، سینه و سرشانه، دست</option><option value="5">۵ روزه: بالاتنه، پایین‌تنه و ترکیبی</option></select></label></p><p><label>حجم تمرین <select id="vol"><option value="med">میانی: ۹ حرکت</option><option value="full">کامل: ۱۱ حرکت</option></select></label></p><details id="me"><summary>مشخصات و تغذیه من</summary><p><label>قد (سانتی‌متر) <input id="h" type="number" min="120" max="230"></label></p><p><label>وزن (کیلو) <input id="w" type="number" min="30" max="250"></label></p><p><label>سن <input id="age" type="number" min="13" max="90"></label></p>
 <p><label>هدف <select id="goal"><option value="gain">عضله‌سازی</option><option value="fat">کم کردن چربی و ساختن عضله</option></select></label></p>
 <button id="go" type="button">ذخیره و محاسبه</button></details><div id="adv" class="wu"></div><nav></nav><div id="out"></div>
 </main>
@@ -68,7 +68,6 @@ row:["قایقی سیم‌کش","seated cable row","سینه بالا، دسته
 db:["زیربغل دمبل تک‌خم","one arm dumbbell row","یک دست و زانو روی نیمکت، دمبل را به سمت لگن بکش.","تنه نچرخد."],
 po:["پلاور سیم‌کش","cable pullover","با دست تقریباً صاف، میله را از بالای سر تا ران پایین بکش.","آرنج زاویه ثابت داشته باشد."],
 be:["فیله کمر","back extension","لبه بالشتک زیر لگن. از لگن خم شو و تا خط صاف بالا بیا.","بالاتر از خط بدن نرو."],
-pu:["بارفیکس کمکی","assisted pull up","زانو روی بالشتک، سینه را به سمت میله ببر و آرام پایین بیا.","شانه‌ها بالا جمع نشود."],
 mr:["قایقی دستگاه","machine row","سینه به بالشتک، آرنج را عقب بکش.","سینه جدا نشود."],
 cg:["زیربغل دست‌جمع","close grip lat pulldown","دسته نزدیک را تا بالای سینه بکش، آرنج کنار بدن.","با کمر نکش."],
 sh:["شراگ دمبل","dumbbell shrug","شانه‌ها را مستقیم بالا ببر، مکث کن و پایین بیاور.","شانه را نچرخان."],
@@ -102,7 +101,7 @@ wc:["ساعد هالتر","barbell wrist curl","ساعد روی نیمکت، ف�
 cn:["کرانچ","crunch","زانو خم، شانه‌ها را با شکم از زمین بلند کن.","گردن را با دست نکش."],
 pl:["پلانک","plank","روی ساعد و پنجه، بدن یک خط و شکم و باسن سفت.","نفس را حبس نکن."]};
 const A=[["پشت بازو","cgb3 bd oh tr sk"],["جلو بازو","bc3 ic pr hm cc"]],core=k=>["شکم و کور",k];
-const LA=[["پا","sq3 lp le lcs cs"],["پشت","lat3 row db po gm"]],LB=[["پا","dl3 lg ht ad ab cse"],["پشت","pu3 ir cg sh"]];
+const LA=[["پا","sq3 lp le lcs cs"],["پشت","lat3 row db po gm"]],LB=[["پا","dl3 lg ht ad ab cse"],["پشت","lat3 ir cg sh"]];
 const SA=[["سینه","bp3 idb mp pd cr"],["سرشانه","ohp3 lr fr rr face"]],SB=[["سینه","ib3 fp fl cl ps"],["سرشانه","ss3 ar clr rm face"]];
 const D=[
 ["روز ۱","#c0392b","پا و پشت (الف)",[...LA,core("pl3")]],
@@ -116,7 +115,7 @@ const K5=k=>["شکم و کور",k],D5=[
 ["بالاتنه",[["بالاتنه","bp3 lat3 ohp row idb lr bc tr pd face"],K5("pl3")],1],
 ["پایین‌تنه",[["پایین‌تنه","sq3 rdl3 lp le lcs cs ad ab lg ht"],K5("cn3")],0],
 ["سینه و سرشانه",[["سینه","ib3 fp fl cl ps"],["سرشانه","ss3 ar clr rm face"],K5("hl3")],1],
-["پا و پشت",[["پا","dl3 lg ht ad ab cse"],["پشت","pu3 ir cg sh"],K5("dg3")],0],
+["پا و پشت",[["پا","dl3 lg ht ad ab cse"],["پشت","lat3 ir cg sh"],K5("dg3")],0],
 ["دست",[["پشت بازو","cgb3 bd oh tr sk"],["جلو بازو","bc3 ic pr hm cc"],K5("rt3")],2]
 ].map(([t,g,w],i)=>[D6[i][0],D6[i][1],t,g,w]);
 let PLAN="6";try{PLAN=localStorage.getItem("plan")||"6"}catch(_){}
